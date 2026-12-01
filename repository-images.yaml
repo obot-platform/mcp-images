@@ -21,11 +21,11 @@ images:
   - name: github
     group: mcp-server
     catalog: true
-    version: "2.1.0"
+    version: "2.3.0"
     dockerfile: mcp-servers/Dockerfile.github
     parents:
       - arg: GITHUB_IMAGE
-        image: ghcr.io/github/github-mcp-server:v2.1.0
+        image: ghcr.io/github/github-mcp-server:v2.3.0
 
   - name: http-webhook-mcp-converter
     group: mcp-server
