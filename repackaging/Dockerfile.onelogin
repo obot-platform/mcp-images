@@ -7,10 +7,15 @@ ARG MCP_VERSION
 USER root
 
 # The onelogin-mcp bin uses a "#!/usr/bin/env bun" shebang, so Bun must be on
-# PATH at runtime even though the package is installed with npm.
+# PATH at runtime even though the package is installed with npm. The catalog
+# launches onelogin-mcp directly; npm is only needed while building this image.
 RUN set -eu; \
     apk add --no-cache bun; \
     npm install -g "${MCP_PACKAGE}@${MCP_VERSION}"; \
-    npm cache clean --force
+    npm_root="$(npm root -g)"; \
+    npm cache clean --force; \
+    apk del npm; \
+    rm -rf "${npm_root}/npm"; \
+    rm -f /usr/local/bin/npm /usr/local/bin/npx
 
 USER 1000

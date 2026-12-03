@@ -27,6 +27,10 @@ use `constraints` and `overrides` lists. A repackage can also specify a
 `dockerfile` for image-specific fixes; changes to that file select its image
 for rebuilding.
 
+The OneLogin image installs its package with npm during the build, then removes
+npm from the runtime. Its catalog command, `onelogin-mcp`, runs directly with Bun.
+The `onelogin-mcp-setup` executable remains available for file-based configuration.
+
 ## Immutable revisions
 
 Versioned images are published as `{version}-obotN`, where `N` is an
