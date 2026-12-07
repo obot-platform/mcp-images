@@ -23,6 +23,7 @@ images:
     type: node
     package: "@azure/mcp"
     version: 2.0.5
+    dockerfile: repackaging/Dockerfile.mcp-node-runtime
   - name: duckduckgo-search
     type: python
     package: duckduckgo-mcp-server
@@ -31,6 +32,7 @@ images:
     type: node
     package: "@zereight/mcp-gitlab"
     version: 2.1.62
+    dockerfile: repackaging/Dockerfile.mcp-node-runtime
   - name: grafana
     type: docker
     package: "grafana/mcp-grafana"

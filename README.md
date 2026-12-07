@@ -27,6 +27,10 @@ use `constraints` and `overrides` lists. A repackage can also specify a
 `dockerfile` for image-specific fixes; changes to that file select its image
 for rebuilding.
 
+The Azure and GitLab catalog entries launch their installed executables
+directly. Their shared Dockerfile uses npm to install the packages during the
+build and removes npm and npx from the runtime.
+
 The OneLogin image installs its package with npm during the build, then removes
 npm from the runtime. Its catalog command, `onelogin-mcp`, runs directly with Bun.
 The `onelogin-mcp-setup` executable remains available for file-based configuration.
