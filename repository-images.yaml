@@ -21,11 +21,13 @@ images:
   - name: github
     group: mcp-server
     catalog: true
-    version: "2.3.0"
+    version: "2.3.0-edge.be379ae"
     dockerfile: mcp-servers/Dockerfile.github
     parents:
       - arg: GITHUB_IMAGE
-        image: ghcr.io/github/github-mcp-server:v2.3.0
+        # First official build with x/net v0.63.0. Return to a release tag
+        # when a patched release is available.
+        image: ghcr.io/github/github-mcp-server:sha-be379ae
 
   - name: http-webhook-mcp-converter
     group: mcp-server
