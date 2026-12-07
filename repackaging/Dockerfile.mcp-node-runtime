@@ -3,12 +3,19 @@ FROM ${BASE_IMAGE}
 
 ARG MCP_PACKAGE
 ARG MCP_VERSION
+ARG MCP_NPM_OVERRIDES="{}"
 
 USER root
 
 # The catalog launches the installed executable directly.
 RUN set -eu; \
     npm install -g "${MCP_PACKAGE}@${MCP_VERSION}"; \
+    if [ "$MCP_NPM_OVERRIDES" != "{}" ]; then \
+        package_root="$(npm root -g)/${MCP_PACKAGE}"; \
+        npm pkg delete devDependencies --prefix "$package_root"; \
+        npm pkg set --json "overrides=$MCP_NPM_OVERRIDES" --prefix "$package_root"; \
+        npm install --prefix "$package_root" --omit=dev --ignore-scripts --no-audit --no-fund; \
+    fi; \
     npm_root="$(npm root -g)"; \
     npm cache clean --force; \
     apk del npm; \
